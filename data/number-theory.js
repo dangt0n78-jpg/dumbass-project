@@ -42,7 +42,24 @@ int main() {
     cout << '\\n';
     return 0;
 }`,
-    tags: ['sieve', 'prime', 'eratosthenes', 'number-theory']
+    tags: ['sieve', 'prime', 'eratosthenes', 'number-theory'],
+    visual: {
+      src: './assets/diagrams/sieve-eratosthenes.svg',
+      alt: 'Sơ đồ sàng nguyên tố Eratosthenes từ 2 đến 30',
+      caption: 'Minh họa gạch bội số bắt đầu từ i*i: các bội của 2, 3, 5 bị loại dần, phần còn lại là số nguyên tố.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(n = 50 gán sẵn trong code)',
+      trace: [
+        'Khởi tạo vector<bool> isPrime(51, true); đánh dấu isPrime[0] = isPrime[1] = false.',
+        'i = 2 (nguyên tố): gạch j = 4, 6, 8, ..., 50 thành false.',
+        'i = 3 (nguyên tố): gạch j = 9, 12, 15, ..., 48 thành false.',
+        'i = 4 (đã false): bỏ qua; i = 5 (nguyên tố): gạch j = 25, 30, 35, 40, 45, 50.',
+        'i = 6 -> 7: 7*7 = 49 (nguyên tố, gạch 49); dừng vì 8*8 = 64 > 50.'
+      ],
+      output: '2 3 5 7 11 13 17 19 23 29 31 37 41 43 47'
+    }
   },
   {
     id: 'binary-exponentiation',
@@ -83,7 +100,23 @@ int main() {
     cout << binPow(2, 1000000000LL, MOD) << '\\n';
     return 0;
 }`,
-    tags: ['binpow', 'modulo', 'exponentiation', 'math']
+    tags: ['binpow', 'modulo', 'exponentiation', 'math'],
+    visual: {
+      src: './assets/diagrams/binary-exponentiation.svg',
+      alt: 'Sơ đồ chia đôi số mũ theo bit trong Lũy thừa nhị phân',
+      caption: 'Mỗi vòng lặp kiểm tra bit cuối của b; nếu bit = 1 thì nhân res với cơ số a hiện tại, sau đó bình phương a.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = 2, b = 1000000000, MOD = 1000000007)',
+      trace: [
+        'Khởi tạo res = 1, a = 2 % MOD = 2.',
+        'Vòng lặp 1 (bit cuối của b = 0): giữ res = 1, a = 2^2 = 4, b >>= 1.',
+        'Tiếp tục 30 bước bình phương a = (a * a) % MOD và nhân vào res mỗi khi (b & 1) == 1.',
+        'Sau đúng 30 vòng lặp (O(log b)), b == 0, trả về res = 2^(10^9) % 1000000007.'
+      ],
+      output: '140625001'
+    }
   },
   {
     id: 'gcd-lcm-extended-euclid',
@@ -130,7 +163,24 @@ int main() {
     cout << a << "*(" << x << ") + " << b << "*(" << y << ") = " << g << '\\n';
     return 0;
 }`,
-    tags: ['gcd', 'lcm', 'extended-euclid', 'diophantine']
+    tags: ['gcd', 'lcm', 'extended-euclid', 'diophantine'],
+    visual: {
+      src: './assets/diagrams/euclid-gcd.svg',
+      alt: 'Sơ đồ các bước thuật toán Euclid và truy ngược Euclid mở rộng',
+      caption: 'Thu gọn (30, 18) -> (18, 12) -> (12, 6) -> (6, 0) rồi truy ngược hệ số x = -1, y = 2.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = 30, b = 18)',
+      trace: [
+        'Gọi extGcd(30, 18) -> extGcd(18, 12) -> extGcd(12, 6) -> extGcd(6, 0).',
+        'Tại b == 0: đặt x = 1, y = 0, trả về g = 6.',
+        'Quay lui (12, 6): x = 0, y = 1 - (12/6)*0 = 1 (12*0 + 6*1 = 6).',
+        'Quay lui (18, 12): x = 1, y = 0 - (18/12)*1 = -1 (18*1 + 12*(-1) = 6).',
+        'Quay lui (30, 18): x = -1, y = 1 - (30/18)*(-1) = 2; lcmSafe(30, 18) = (30/6)*18 = 90.'
+      ],
+      output: 'gcd = 6, lcm = 90\n30*(-1) + 18*(2) = 6'
+    }
   },
   {
     id: 'modular-inverse',
@@ -191,7 +241,18 @@ int main() {
     cout << "General inv(3, 10): " << modInvGeneral(3, 10) << '\\n';
     return 0;
 }`,
-    tags: ['mod-inverse', 'fermat', 'extended-euclid', 'modulo']
+    tags: ['mod-inverse', 'fermat', 'extended-euclid', 'modulo'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(Fermat: a = 3, MOD = 1e9+7 | General: a = 3, mod = 10)',
+      trace: [
+        'modInvFermat(3, 1000000007): tính 3^(1000000005) % 1000000007 bằng binPow trong 30 bước.',
+        'Kiểm tra lại: 3 * 333333336 = 1000000008 == 1 (mod 1000000007).',
+        'modInvGeneral(3, 10): gọi extGcd(3, 10, x, y) thu được g = 1, x = -3.',
+        'Chuẩn hóa về [0, mod - 1]: (-3 % 10 + 10) % 10 = 7 (vì 3 * 7 = 21 == 1 mod 10).'
+      ],
+      output: 'Fermat inv(3): 333333336\nGeneral inv(3, 10): 7'
+    }
   },
   {
     id: 'combinatorics-ncr',
@@ -250,7 +311,18 @@ int main() {
     cout << "C(10, 3) = " << nCr(10, 3) << '\\n';
     return 0;
 }`,
-    tags: ['combinatorics', 'ncr', 'factorial', 'modulo']
+    tags: ['combinatorics', 'ncr', 'factorial', 'modulo'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(n = 10, r = 3, MOD = 1000000007)',
+      trace: [
+        'initComb(1000000): tính xuôi fact[i] = fact[i-1] * i % MOD cho i = 1..10^6.',
+        'Tính 1 lần nghịch đảo cuối mảng: invFact[10^6] = binPow(fact[10^6], MOD - 2).',
+        'Tính ngược invFact[i-1] = invFact[i] * i % MOD trong O(N) để có đủ (i!)^(-1).',
+        'Truy vấn nCr(10, 3): fact[10] * invFact[3] % MOD * invFact[7] % MOD = 120.'
+      ],
+      output: 'C(10, 3) = 120'
+    }
   },
   {
     id: 'prime-factorization',
@@ -319,6 +391,17 @@ int main() {
     cout << '\\n';
     return 0;
 }`,
-    tags: ['factorization', 'spf', 'prime', 'number-theory']
+    tags: ['factorization', 'spf', 'prime', 'number-theory'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(n = 360)',
+      trace: [
+        'p = 2 (2*2 <= 360): chia hết 3 lần (360 -> 180 -> 90 -> 45) -> ghi (2, 3).',
+        'p = 3 (3*3 <= 45): chia hết 2 lần (45 -> 15 -> 5) -> ghi (3, 2).',
+        'p = 4: 4*4 = 16 > 5 -> dừng vòng lặp.',
+        'Sau vòng lặp còn n = 5 > 1 -> ghi thêm thừa số nguyên tố cuối cùng (5, 1).'
+      ],
+      output: '2^3 3^2 5^1'
+    }
   }
 ];

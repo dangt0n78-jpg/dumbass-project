@@ -24,6 +24,62 @@ function formatInlineText(text) {
   return escaped.replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
 }
 
+function renderVisual(visual) {
+  if (!visual || !visual.src) return '';
+  return `
+    <figure class="topic-visual">
+      <img
+        src="${escapeHtml(visual.src)}"
+        alt="${escapeHtml(visual.alt || '')}"
+        loading="lazy"
+        onerror="this.closest('.topic-visual').style.display='none'"
+      />
+      <figcaption>${formatInlineText(visual.caption || '')}</figcaption>
+    </figure>
+  `;
+}
+
+function renderTerminal(terminal) {
+  if (!terminal) return '';
+  const traceItems = (terminal.trace || [])
+    .map((line) => `<li class="trace-line">${escapeHtml(line)}</li>`)
+    .join('');
+
+  return `
+    <div class="terminal-window">
+      <div class="terminal-header">
+        <div class="terminal-title-group">
+          <span class="terminal-dots" aria-hidden="true">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </span>
+          <span class="terminal-title">bash — C++ Execution</span>
+        </div>
+        <button class="btn-replay-terminal" type="button">▶ Chạy lại</button>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-cmd">
+          <span class="terminal-prompt">$</span>
+          <code>${escapeHtml(terminal.command || '')}</code>
+        </div>
+        <div class="terminal-section">
+          <span class="terminal-badge badge-stdin">Input (Stdin)</span>
+          <pre class="terminal-io"><code>${escapeHtml(terminal.input || '(Không có dữ liệu nhập)')}</code></pre>
+        </div>
+        <div class="terminal-section">
+          <span class="terminal-badge badge-trace">Execution Trace</span>
+          <ol class="terminal-trace">${traceItems}</ol>
+        </div>
+        <div class="terminal-section">
+          <span class="terminal-badge badge-stdout">Output (Stdout)</span>
+          <pre class="terminal-io terminal-stdout"><code>${escapeHtml(terminal.output || '')}</code></pre>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 export function filterTopics(topics, { activeCategory, searchQuery }) {
   const normalized = searchQuery.trim().toLowerCase();
   const terms = normalized ? normalized.split(/\s+/) : [];
@@ -213,6 +269,8 @@ export function renderFeed(feedContainer, resultsInfoEl, filteredTopics, totalCo
             ${keyPointsHtml}
           </ul>
 
+          ${renderVisual(topic.visual)}
+
           <div class="code-block">
             <div class="code-header">
               <span class="code-lang">C++17</span>
@@ -227,6 +285,8 @@ export function renderFeed(feedContainer, resultsInfoEl, filteredTopics, totalCo
             </div>
             <pre class="code-pre"><code class="language-cpp">${highlightCpp(topic.code)}</code></pre>
           </div>
+
+          ${renderTerminal(topic.terminal)}
 
           <div class="topic-tags">
             ${tagsHtml}

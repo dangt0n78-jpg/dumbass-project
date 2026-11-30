@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Quy hoạch động: Cái túi 0/1 (Mảng 1D duyệt ngược) &amp; LIS O(N log N)</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Duyệt ngược sức chứa w từ W về wt[i] giúp tối ưu bộ nhớ O(W) mà vẫn đảm bảo mỗi vật chỉ chọn 1 lần</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  
+  <rect x="34" y="92" width="414" height="184" rx="10" fill="#1b2638" stroke="#58a6ff"/>
+  <text x="241" y="120" text-anchor="middle" fill="#79c0ff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Knapsack 0/1: Duyệt ngược w = W -&gt; wt[i]</text>
+  <text x="54" y="152" fill="#e6edf3" font-family="Consolas, monospace" font-size="14">dp[w] = max(dp[w], dp[w - wt[i]] + val[i])</text>
+  <rect x="64" y="176" width="354" height="38" rx="6" fill="#131924" stroke="#4b5563"/>
+  <text x="241" y="200" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="14">w: [7] &lt;-- [6] &lt;-- [5] &lt;-- [4] &lt;-- wt[i]</text>
+  <text x="241" y="246" text-anchor="middle" fill="#f2cc60" font-family="Segoe UI, sans-serif" font-size="13">Không ghi đè dp[w - wt[i]] của lượt hiện tại!</text>
+
+  <rect x="468" y="92" width="358" height="184" rx="10" fill="#132e29" stroke="#4ec9b0"/>
+  <text x="647" y="120" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">LIS O(N log N) với mảng tails</text>
+  <text x="488" y="154" fill="#e6edf3" font-family="Consolas, monospace" font-size="13">Dãy: [10, 9, 2, 5, 3, 7, 101, 18]</text>
+  <text x="488" y="184" fill="#c9d1d9" font-family="Consolas, monospace" font-size="13">tails cập nhật bằng lower_bound(x):</text>
+  <rect x="488" y="200" width="318" height="36" rx="6" fill="#0f231f" stroke="#4ec9b0"/>
+  <text x="647" y="223" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="15" font-weight="700">tails = [2, 3, 7, 18] =&gt; LIS = 4</text>
+
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Luồng đệm nhập liệu: cin &gt;&gt; vs cin.ignore() + getline</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Giải thích nguyên nhân 'trôi lệnh' khi đọc chuỗi sau khi nhập số và cách tách từ bằng stringstream</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  
+  <rect x="34" y="92" width="792" height="76" rx="8" fill="#1c212b" stroke="#f2cc60"/>
+  <text x="54" y="120" fill="#f2cc60" font-family="Consolas, monospace" font-size="15" font-weight="700">Buffer bàn phím: [ '2' ] [ '\n' ] [ 'N' ] [ 'g' ] [ 'u' ] [ 'y' ] [ 'e' ] [ 'n' ] [ '\n' ]</text>
+  <text x="54" y="148" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="14">cin &gt;&gt; t chỉ đọc '2' và ĐỂ LẠI '\n'. Nếu gọi getline() ngay, nó gặp '\n' đầu tiên và dừng với chuỗi rỗng!</text>
+
+  <rect x="34" y="192" width="384" height="86" rx="8" fill="#132e29" stroke="#4ec9b0"/>
+  <text x="226" y="222" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="15" font-weight="700">cin.ignore() / getline(cin &gt;&gt; ws, s)</text>
+  <text x="226" y="250" text-anchor="middle" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="13">Nuốt sạch '\n' và khoảng trắng thừa trước khi đọc dòng</text>
+
+  <rect x="442" y="192" width="384" height="86" rx="8" fill="#1b2638" stroke="#58a6ff"/>
+  <text x="634" y="222" text-anchor="middle" fill="#79c0ff" font-family="Consolas, monospace" font-size="15" font-weight="700">stringstream ss(s); while (ss &gt;&gt; w)</text>
+  <text x="634" y="250" text-anchor="middle" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="13">Tự động tách từng từ và bỏ qua mọi dấu cách thừa</text>
+
+</svg>

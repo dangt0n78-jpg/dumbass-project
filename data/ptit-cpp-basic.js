@@ -32,7 +32,22 @@ int main() {
     cout << fixed << setprecision(2) << avg << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'cpp-basic', 'overflow', '1LL', 'iomanip']
+    tags: ['ptit', 'cpp-basic', 'overflow', '1LL', 'iomanip'],
+    visual: {
+      src: './assets/diagrams/integer-overflow.svg',
+      alt: 'So sánh phép nhân 32-bit bị tràn với nâng kiểu 64-bit 1LL',
+      caption: 'Nhân 1LL * a * b nâng biểu thức lên 64-bit ngay lúc tính toán, tránh tràn int.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = 1000000, b = 1000000, n = 100000, avg = 8.4567)',
+      trace: [
+        '1LL * a * b ép sang kiểu long long trước khi nhân -> prod = 1000000000000 (không tràn 32-bit).',
+        '1LL * 100000 * 100001 / 2 -> sum = 5000050000.',
+        'fixed << setprecision(2) làm tròn 8.4567 tới 2 chữ số thập phân -> 8.46.'
+      ],
+      output: 'prod = 1000000000000, sum = 5000050000\n8.46'
+    }
   },
   {
     id: 'ptit-basic-loops-multitest',
@@ -74,7 +89,17 @@ int main() {
     }
     return 0;
 }`,
-    tags: ['ptit', 'cpp-basic', 'loops', 'multitest']
+    tags: ['ptit', 'cpp-basic', 'loops', 'multitest'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '2\n4\n1 2 3 4\n3\n5 7 8',
+      trace: [
+        'Đọc t = 2 -> gọi solve() lần 1: n = 4, đọc {1, 2, 3, 4}, sumEven = 2 + 4 = 6.',
+        'Gọi solve() lần 2: biến sumEven cục bộ tự khởi tạo lại = 0; đọc {5, 7, 8}, sumEven = 8.',
+        't giảm về 0, kết thúc vòng lặp while (t--).'
+      ],
+      output: '6\n8'
+    }
   },
   {
     id: 'ptit-basic-functions-ref',
@@ -116,7 +141,16 @@ int main() {
     cout << (isPrime(x) ? "YES" : "NO") << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'cpp-basic', 'function', 'reference']
+    tags: ['ptit', 'cpp-basic', 'function', 'reference'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(x = 13, y = 29)',
+      trace: [
+        'swapInt(x, y): tham số &a trỏ vào x, &b trỏ vào y -> hoán đổi trực tiếp x = 29, y = 13.',
+        'isPrime(29): kiểm tra ước từ i = 2 đến 5 (5*5 <= 29), không có ước nào -> trả về true.'
+      ],
+      output: '29 13\nYES'
+    }
   },
   {
     id: 'ptit-basic-recursion',
@@ -153,6 +187,15 @@ int main() {
     cout << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'cpp-basic', 'recursion', 'gcd']
+    tags: ['ptit', 'cpp-basic', 'recursion', 'gcd'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = 48, b = 18; n = 13)',
+      trace: [
+        'gcdRec(48, 18) -> gcdRec(18, 12) -> gcdRec(12, 6) -> gcdRec(6, 0) trả về 6.',
+        'toBinary(13) đi sâu tới toBinary(1): in 1, quay lui in 1 (3%2), in 0 (6%2), in 1 (13%2) -> 1101.'
+      ],
+      output: 'gcd(48, 18) = 6\n13 in binary: 1101'
+    }
   }
 ];

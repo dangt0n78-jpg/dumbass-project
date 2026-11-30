@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Lũy thừa nhị phân: Tính a^13 mod M</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Biểu diễn số mũ 13 = (1101)₂ = 8 + 4 + 1 — Mỗi bước bình phương cơ số a và dịch phải b &gt;&gt;= 1</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  
+  <rect x="36" y="92" width="180" height="62" rx="8" fill="#1b2638" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="126" y="117" text-anchor="middle" fill="#79c0ff" font-family="Consolas, monospace" font-size="15" font-weight="700">Bước 1: b = 13 (1101)</text>
+  <text x="126" y="140" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="14">bit=1 -> res *= a^1</text>
+
+  <line x1="216" y1="123" x2="252" y2="123" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="256" y="92" width="180" height="62" rx="8" fill="#1c2230" stroke="#4b5563" stroke-width="1.5"/>
+  <text x="346" y="117" text-anchor="middle" fill="#d0d7de" font-family="Consolas, monospace" font-size="15" font-weight="700">Bước 2: b = 6 (110)</text>
+  <text x="346" y="140" text-anchor="middle" fill="#8b949e" font-family="Consolas, monospace" font-size="14">bit=0 -> bỏ qua a^2</text>
+
+  <line x1="436" y1="123" x2="472" y2="123" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="476" y="92" width="175" height="62" rx="8" fill="#1b2638" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="563" y="117" text-anchor="middle" fill="#79c0ff" font-family="Consolas, monospace" font-size="15" font-weight="700">Bước 3: b = 3 (11)</text>
+  <text x="563" y="140" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="14">bit=1 -> res *= a^4</text>
+
+  <line x1="651" y1="123" x2="682" y2="123" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="686" y="92" width="144" height="62" rx="8" fill="#1b2638" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="758" y="117" text-anchor="middle" fill="#79c0ff" font-family="Consolas, monospace" font-size="15" font-weight="700">Bước 4: b = 1</text>
+  <text x="758" y="140" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="14">bit=1 -> * a^8</text>
+
+  <rect x="130" y="192" width="600" height="78" rx="10" fill="#133a33" stroke="#4ec9b0" stroke-width="1.8"/>
+  <text x="430" y="222" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="17" font-weight="700">Kết quả: res = a^1 * a^4 * a^8 = a^13 (mod M)</text>
+  <text x="430" y="248" text-anchor="middle" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="14">Chỉ tốn 4 vòng lặp thay vì 13 lần nhân; với b = 10^18 chỉ cần ~60 phép lặp!</text>
+
+</svg>

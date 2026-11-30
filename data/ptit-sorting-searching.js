@@ -74,7 +74,18 @@ int main() {
     cout << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'sorting', 'selection-sort', 'bubble-sort', 'insertion-sort']
+    tags: ['ptit', 'sorting', 'selection-sort', 'bubble-sort', 'insertion-sort'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = {5, 1, 4, 2, 8})',
+      trace: [
+        'i = 1 (key = 1): dịch 5 sang phải, chèn 1 -> {1, 5, 4, 2, 8}.',
+        'i = 2 (key = 4): dịch 5 sang phải, chèn 4 -> {1, 4, 5, 2, 8}.',
+        'i = 3 (key = 2): dịch 5, 4 sang phải, chèn 2 -> {1, 2, 4, 5, 8}.',
+        'i = 4 (key = 8): 8 >= 5 -> giữ nguyên -> {1, 2, 4, 5, 8}.'
+      ],
+      output: '1 2 4 5 8'
+    }
   },
   {
     id: 'ptit-algo-merge-quick-sort',
@@ -144,7 +155,22 @@ int main() {
     cout << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'merge-sort', 'quick-sort', 'inversions']
+    tags: ['ptit', 'merge-sort', 'quick-sort', 'inversions'],
+    visual: {
+      src: './assets/diagrams/sorting-algorithms.svg',
+      alt: 'Sơ đồ Merge Sort đếm nghịch thế và phân hoạch Quick Sort',
+      caption: 'Merge Sort trộn hai nửa đã sắp xếp (đếm số cặp nghịch thế trong O(N log N)); Quick Sort phân hoạch quanh pivot.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = {8, 4, 2, 1} | b = {10, 7, 8, 9, 1, 5})',
+      trace: [
+        'mergeSort({8, 4, 2, 1}): nửa trái {4, 8} (inv=1), nửa phải {1, 2} (inv=1).',
+        'Trộn {4, 8} và {1, 2}: cả 4 và 8 đều lớn hơn 1 và 2 -> cộng thêm 4 nghịch thế -> tổng = 6.',
+        'quickSort({10, 7, 8, 9, 1, 5}): phân hoạch đệ quy quanh pivot giữa cho ra dãy tăng dần.'
+      ],
+      output: 'Inversions: 6\n1 5 7 8 9 10'
+    }
   },
   {
     id: 'ptit-algo-binary-search-bounds',
@@ -189,7 +215,22 @@ int main() {
     cout << "lower_bound = " << lb << ", upper_bound = " << ub << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'binary-search', 'lower_bound', 'upper_bound']
+    tags: ['ptit', 'binary-search', 'lower_bound', 'upper_bound'],
+    visual: {
+      src: './assets/diagrams/binary-search-bounds.svg',
+      alt: 'Vị trí lower_bound và upper_bound của x = 5 trên mảng {1, 3, 5, 5, 5, 8, 12}',
+      caption: 'Minh họa firstPos / lower_bound tại chỉ số 2 và upper_bound tại chỉ số 5.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = {1, 3, 5, 5, 5, 8, 12}, target = 5)',
+      trace: [
+        'firstPos: mid = 3 (a[3] = 5) -> lưu ans = 3, thu hẹp r = 2.',
+        'mid = 1 (a[1] = 3 < 5) -> l = 2; mid = 2 (a[2] = 5) -> lưu ans = 2, r = 1 -> dừng.',
+        'lower_bound trả về vị trí 2 (>= 5), upper_bound trả về vị trí 5 (> 5, giá trị 8).'
+      ],
+      output: 'firstPos(5) = 2\nlower_bound = 2, upper_bound = 5'
+    }
   },
   {
     id: 'ptit-algo-bs-on-answer',
@@ -245,6 +286,17 @@ int main() {
     cout << "Min max-segment sum = " << ans << '\\n'; // 18
     return 0;
 }`,
-    tags: ['ptit', 'binary-search-on-answer', 'monotonic', 'optimization']
+    tags: ['ptit', 'binary-search-on-answer', 'monotonic', 'optimization'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = {7, 2, 5, 10, 8}, k = 2 đoạn)',
+      trace: [
+        'Khoảng tìm kiếm ban đầu: lo = max(a) = 10, hi = sum(a) = 32.',
+        'mid = 21: chia được {7,2,5} (14) và {10,8} (18) -> 2 đoạn <= k -> ans = 21, hi = 20.',
+        'mid = 15: cần 3 đoạn ({7,2,5}, {10}, {8}) > 2 -> thất bại -> lo = 16.',
+        'Tiếp tục thu hẹp -> hội tụ tại ngưỡng nhỏ nhất khả thi ans = 18 ({7,2,5,10}? không: {7,2,5}=14, {10,8}=18).'
+      ],
+      output: 'Min max-segment sum = 18'
+    }
   }
 ];

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Phép nhân 32-bit bị tràn vs Nâng kiểu 64-bit (1LL)</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Nếu cả hai toán hạng đều là int, kết quả phép nhân bị cắt còn 32-bit TRƯỚC KHI gán vào biến long long</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  
+  <rect x="34" y="92" width="380" height="184" rx="10" fill="#2b1b20" stroke="#f47067"/>
+  <text x="224" y="122" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">long long s = a * b; (SAI!)</text>
+  <text x="56" y="156" fill="#d0d7de" font-family="Consolas, monospace" font-size="14">a = 10^6 (int), b = 10^6 (int)</text>
+  <rect x="56" y="174" width="336" height="36" rx="5" fill="#3c1e24" stroke="#f47067"/>
+  <text x="224" y="198" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="14">10^12 vượt 2^31-1 -&gt; tràn thành -727379968</text>
+  <text x="224" y="248" text-anchor="middle" fill="#f47067" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">Gán sang 64-bit đã quá muộn!</text>
+
+  <rect x="446" y="92" width="380" height="184" rx="10" fill="#132e29" stroke="#4ec9b0"/>
+  <text x="636" y="122" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">long long s = 1LL * a * b; (ĐÚNG)</text>
+  <text x="468" y="156" fill="#d0d7de" font-family="Consolas, monospace" font-size="14">1LL là hằng số 64-bit (long long)</text>
+  <rect x="468" y="174" width="336" height="36" rx="5" fill="#1b3a34" stroke="#4ec9b0"/>
+  <text x="636" y="198" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="14">Tự nâng a, b lên 64-bit -&gt; 1000000000000</text>
+  <text x="636" y="248" text-anchor="middle" fill="#4ec9b0" font-family="Segoe UI, sans-serif" font-size="14" font-weight="700">An toàn tuyệt đối tới ~9.22 * 10^18</text>
+
+</svg>

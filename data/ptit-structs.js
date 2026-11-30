@@ -51,7 +51,17 @@ int main() {
     cout << formatId("SV", 7, 3) << '\\n';           // SV007
     return 0;
 }`,
-    tags: ['ptit', 'struct', 'fraction', 'student', 'format']
+    tags: ['ptit', 'struct', 'fraction', 'student', 'format'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(PhanSo{12, -18}, dob = "5/9/2004", id = ("SV", 7, 3))',
+      trace: [
+        'PhanSo::rutGon(): gcd(12, 18) = 6 -> tu = 2, mau = -3; chuyển dấu âm lên tử -> -2/3.',
+        'normalizeDate("5/9/2004"): chèn "0" ở vị trí 0 và vị trí 3 -> "05/09/2004".',
+        'formatId("SV", 7, 3): setw(3) + setfill(\'0\') tạo chuỗi "SV007".'
+      ],
+      output: '-2/3\n05/09/2004\nSV007'
+    }
   },
   {
     id: 'ptit-struct-array-sort-operator',
@@ -97,6 +107,16 @@ int main() {
     }
     return 0;
 }`,
-    tags: ['ptit', 'struct', 'sort', 'operator-overloading']
+    tags: ['ptit', 'struct', 'sort', 'operator-overloading'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(ds = [{SV001, An, 3.65}, {SV002, Binh, 3.80}, {SV003, Cuong, 3.65}])',
+      trace: [
+        'sort gọi operator< so sánh GPA giảm dần: SV002 (3.80) đứng đầu.',
+        'SV001 (An) và SV003 (Cuong) cùng GPA = 3.65 -> so sánh tên tăng dần: "An" < "Cuong".',
+        'In danh sách sau sắp xếp với setprecision(2).'
+      ],
+      output: 'SV002 Binh 3.80\nSV001 An 3.65\nSV003 Cuong 3.65'
+    }
   }
 ];

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Con trỏ &amp; Cấp phát động (Stack vs Heap)</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Con trỏ trên Stack giữ địa chỉ ô nhớ; cấp phát động new int[n] nằm trên Heap và bắt buộc giải phóng bằng delete[]</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  
+  <rect x="42" y="94" width="330" height="182" rx="10" fill="#1b2638" stroke="#58a6ff" stroke-width="1.6"/>
+  <text x="207" y="122" text-anchor="middle" fill="#79c0ff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Vùng nhớ STACK (Tự giải phóng)</text>
+  <rect x="66" y="142" width="282" height="44" rx="6" fill="#141c2b" stroke="#58a6ff"/>
+  <text x="80" y="169" fill="#e6edf3" font-family="Consolas, monospace" font-size="14">int x = 25;    (0x100)</text>
+  <rect x="66" y="202" width="282" height="52" rx="6" fill="#141c2b" stroke="#f2cc60"/>
+  <text x="80" y="226" fill="#f2cc60" font-family="Consolas, monospace" font-size="14">int *arr = 0x7F00;</text>
+  <text x="80" y="245" fill="#8b949e" font-family="Consolas, monospace" font-size="12">Trỏ tới mảng trên Heap</text>
+
+  <line x1="348" y1="224" x2="466" y2="180" stroke="#f2cc60" stroke-width="2.5" marker-end="url(#arr-amber)"/>
+
+  <rect x="472" y="94" width="346" height="182" rx="10" fill="#132e29" stroke="#4ec9b0" stroke-width="1.6"/>
+  <text x="645" y="122" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Vùng nhớ HEAP (new / delete[])</text>
+  <rect x="496" y="146" width="298" height="60" rx="6" fill="#0f231f" stroke="#4ec9b0"/>
+  <text x="510" y="170" fill="#6ee7b7" font-family="Consolas, monospace" font-size="14">0x7F00: [10][20][30][40][50]</text>
+  <text x="510" y="194" fill="#c9d1d9" font-family="Consolas, monospace" font-size="13">int *arr = new int[5];</text>
+  <text x="645" y="244" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="14" font-weight="700">delete[] arr; arr = nullptr;</text>
+
+</svg>

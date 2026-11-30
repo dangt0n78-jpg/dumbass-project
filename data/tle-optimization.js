@@ -31,7 +31,22 @@ int main() {
     }
     return 0;
 }`,
-    tags: ['fast-io', 'tle', 'cin', 'cout']
+    tags: ['fast-io', 'tle', 'cin', 'cout'],
+    visual: {
+      src: './assets/diagrams/fast-io-buffer.svg',
+      alt: 'So sánh cơ chế đệm I/O mặc định và Fast I/O',
+      caption: 'sync_with_stdio(false) + cin.tie(nullptr) gom dữ liệu vào buffer thay vì flush liên tục.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '4\n1000000 2000000 3000000 4000000',
+      trace: [
+        'Tắt đồng bộ với scanf/printf; tháo liên kết tự động flush cout trước cin.',
+        'Đọc n = 4 từ buffer nội bộ mà không gọi flush.',
+        'Cộng dồn 4 số thành total = 10000000 và ghi ra stdout bằng \'\\n\'.'
+      ],
+      output: '10000000'
+    }
   },
   {
     id: 'tle-newline-vs-endl',
@@ -62,7 +77,17 @@ int main() {
     }
     return 0;
 }`,
-    tags: ['endl', 'newline', 'tle', 'io']
+    tags: ['endl', 'newline', 'tle', 'io'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(n = 100000 dòng output)',
+      trace: [
+        'Mỗi lần cout << i << \'\\n\' ghi vào bộ đệm người dùng (user-space buffer).',
+        'Chỉ khi bộ đệm đầy (thường 4KB-8KB) hoặc kết thúc main(), hệ thống mới flush 1 lần.',
+        'Thời gian chạy giảm từ >1.2s (nếu dùng endl) xuống ~0.02s với 10^5 dòng.'
+      ],
+      output: '0\n1\n2\n...\n99999'
+    }
   },
   {
     id: 'tle-custom-hash',
@@ -106,7 +131,23 @@ int main() {
     cout << safeMap[1000000000007LL] << '\\n';
     return 0;
 }`,
-    tags: ['unordered_map', 'custom-hash', 'splitmix64', 'anti-hash', 'tle']
+    tags: ['unordered_map', 'custom-hash', 'splitmix64', 'anti-hash', 'tle'],
+    visual: {
+      src: './assets/diagrams/unordered-hash.svg',
+      alt: 'So sánh phân bố bucket khi bị anti-hash vs CustomHash splitmix64',
+      caption: 'splitmix64 trộn khóa với seed thời gian thực giúp tránh xung đột bucket có chủ đích.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(key = 1000000000007, value = 42)',
+      trace: [
+        'Khởi tạo FIXED_RANDOM một lần từ chrono::steady_clock lúc chạy chương trình.',
+        'Đặt reserve(1024) và max_load_factor(0.25f) để giảm tối đa va chạm trong bảng băm.',
+        'Gọi CustomHash::splitmix64(1000000000007 + FIXED_RANDOM) phân tán ngẫu nhiên khóa vào bucket.',
+        'Truy cập safeMap[1000000000007LL] trả về 42 trong O(1).'
+      ],
+      output: '42'
+    }
   },
   {
     id: 'tle-pass-by-const-ref',
@@ -146,7 +187,17 @@ int main() {
     cout << sumArrayFast(data) << '\\n';
     return 0;
 }`,
-    tags: ['reference', 'const-ref', 'memory', 'tle']
+    tags: ['reference', 'const-ref', 'memory', 'tle'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(names = 3 strings | data = 100000 phần tử giá trị 1)',
+      trace: [
+        'Vòng lặp const string &name tham chiếu trực tiếp tới từng chuỗi, 0 lần cấp phát bản sao.',
+        'Gọi sumArrayFast(data): truyền địa chỉ tham chiếu hằng của vector 10^5 phần tử (chi phí O(1)).',
+        'Cộng dồn 100000 phần tử bằng 1 -> trả về 100000.'
+      ],
+      output: 'Alice\nBob\nCharlie\n100000'
+    }
   },
   {
     id: 'tle-complexity-estimation',
@@ -192,6 +243,16 @@ int main() {
     }
     return 0;
 }`,
-    tags: ['complexity', 'big-o', 'constraints', 'tle']
+    tags: ['complexity', 'big-o', 'constraints', 'tle'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '1000000000000',
+      trace: [
+        'Đọc n = 10^12 (nếu dùng vòng lặp O(N) sẽ mất ~10000 giây -> chắc chắn TLE!).',
+        'Áp dụng công thức Gauss O(1) kết hợp __int128 để không tràn khi nhân n * (n + 1) ~ 10^24.',
+        'Chia dư cho MOD = 1000000007 rồi ép về long long để in kết quả.'
+      ],
+      output: '500000002'
+    }
   }
 ];

@@ -32,7 +32,22 @@ int main() {
     }
     return 0;
 }`,
-    tags: ['ptit', 'strings', 'getline', 'cin-ignore']
+    tags: ['ptit', 'strings', 'getline', 'cin-ignore'],
+    visual: {
+      src: './assets/diagrams/string-memory.svg',
+      alt: 'Luồng bộ đệm bàn phím khi dùng cin >> và getline',
+      caption: 'cin.ignore() hoặc getline(cin >> ws, s) loại bỏ \\n còn sót trong buffer sau cin >> t.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '2\nNguyen Van An\nHoc vien PTIT',
+      trace: [
+        'cin >> t đọc 2 và dừng trước ký tự \\n; cin.ignore() tiêu thụ \\n còn sót.',
+        'Lượt 1: getline(cin, s) đọc trọn dòng "Nguyen Van An" (loại \\r nếu có).',
+        'Lượt 2: getline(cin, s) đọc trọn dòng "Hoc vien PTIT".'
+      ],
+      output: 'Line: [Nguyen Van An]\nLine: [Hoc vien PTIT]'
+    }
   },
   {
     id: 'ptit-str-normalize-stringstream',
@@ -77,7 +92,17 @@ int main() {
     cout << normalizeName(raw) << '\\n'; // Nguyen Van An
     return 0;
 }`,
-    tags: ['ptit', 'strings', 'stringstream', 'normalize-name']
+    tags: ['ptit', 'strings', 'stringstream', 'normalize-name'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(raw = "   nGuYen   vAn    aN  ")',
+      trace: [
+        'Chuyển toàn bộ xâu sang chữ thường: "   nguyen   van    an  ".',
+        'stringstream ss(s) tách được 3 từ phân biệt: "nguyen", "van", "an".',
+        'Viết hoa chữ cái đầu mỗi từ -> "Nguyen", "Van", "An", ghép lại bằng 1 dấu cách.'
+      ],
+      output: 'Nguyen Van An'
+    }
   },
   {
     id: 'ptit-str-freq-palindrome',
@@ -122,7 +147,17 @@ int main() {
     cout << canFormPalindrome("aabbcd") << '\\n'; // 0
     return 0;
 }`,
-    tags: ['ptit', 'strings', 'palindrome', 'frequency']
+    tags: ['ptit', 'strings', 'palindrome', 'frequency'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(s1 = "abccba", s2 = "aabbcd")',
+      trace: [
+        'isPalindrome("abccba"): l=0,r=5 (\'a\'==\'a\') -> l=1,r=4 (\'b\'==\'b\') -> l=2,r=3 (\'c\'==\'c\') -> true (1).',
+        'canFormPalindrome("aabbcd"): cnt[\'a\']=2, cnt[\'b\']=2, cnt[\'c\']=1, cnt[\'d\']=1.',
+        'Có 2 ký tự xuất hiện lẻ lần (\'c\', \'d\') > 1 -> không thể ghép thành đối xứng -> false (0).'
+      ],
+      output: '1\n0'
+    }
   },
   {
     id: 'ptit-str-bignum',
@@ -194,6 +229,16 @@ int main() {
     cout << modBig("1234567890123456789012345", 1000000007LL) << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'strings', 'bignum', 'modulo']
+    tags: ['ptit', 'strings', 'bignum', 'modulo'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(add: 999999999999999999 + 123456 | sub: 1000 - 1234 | mod: 1234567890123456789012345 % 1000000007)',
+      trace: [
+        'addBig: cộng từng cặp chữ số từ phải sang trái kèm carry -> "1000000000000123455".',
+        'subBigAbs("1000", "1234"): nhận thấy "1000" < "1234" -> đổi chỗ, bật neg = true, tính 1234 - 1000 = 234 -> "-234".',
+        'modBig: cập nhật rem = (rem * 10 + digit) % 1000000007 qua từng chữ số -> 403160602.'
+      ],
+      output: '1000000000000123455\n-234\n403160602'
+    }
   }
 ];

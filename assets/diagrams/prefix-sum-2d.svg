@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Mảng cộng dồn 2D (Bao hàm - Loại trừ)</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Tính tổng hình chữ nhật (r1, c1)..(r2, c2) trong O(1): p[r2][c2] - p[r1-1][c2] - p[r2][c1-1] + p[r1-1][c1-1]</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  
+  <rect x="46" y="92" width="220" height="176" rx="6" fill="#1b2230" stroke="#4b5563" stroke-width="1.5"/>
+  <rect x="46" y="92" width="90" height="72" fill="#2c3548" stroke="#79c0ff" stroke-dasharray="4"/>
+  <rect x="136" y="92" width="130" height="72" fill="#2b2028" stroke="#f47067" stroke-dasharray="4"/>
+  <rect x="46" y="164" width="90" height="104" fill="#2b2028" stroke="#f47067" stroke-dasharray="4"/>
+  <rect x="136" y="164" width="130" height="104" fill="#133a33" stroke="#4ec9b0" stroke-width="2"/>
+  <text x="91" y="133" text-anchor="middle" fill="#79c0ff" font-family="Consolas, monospace" font-size="13">+ phần bù</text>
+  <text x="201" y="133" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="13">- vùng trên</text>
+  <text x="91" y="220" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="13">- vùng trái</text>
+  <text x="201" y="220" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="14" font-weight="700">Vùng cần tính</text>
+
+  <rect x="300" y="96" width="524" height="170" rx="10" fill="#191e29" stroke="#2f3848"/>
+  <text x="324" y="130" fill="#79c0ff" font-family="Consolas, monospace" font-size="15" font-weight="700">1) Công thức dựng bảng 1-indexed O(N * M):</text>
+  <text x="324" y="158" fill="#e6edf3" font-family="Consolas, monospace" font-size="14">p[i][j] = a[i][j] + p[i-1][j] + p[i][j-1] - p[i-1][j-1];</text>
+  <text x="324" y="202" fill="#6ee7b7" font-family="Consolas, monospace" font-size="15" font-weight="700">2) Công thức truy vấn hình chữ nhật O(1):</text>
+  <text x="324" y="230" fill="#e6edf3" font-family="Consolas, monospace" font-size="14">ans = p[r2][c2] - p[r1-1][c2] - p[r2][c1-1] + p[r1-1][c1-1];</text>
+
+</svg>

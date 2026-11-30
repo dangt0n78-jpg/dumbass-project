@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Quay lui (Backtracking) &amp; Nhánh cận: Bài toán N-Queens</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Thử đặt từng hàng r = 0..N-1, kiểm tra cột và 2 đường chéo trong O(1), trả trạng thái khi quay lui</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  <rect x="64" y="102" width="42" height="42" fill="#2a3346" stroke="#4b5563"/>
+  <rect x="106" y="102" width="42" height="42" fill="#133a33" stroke="#4b5563"/>
+  <text x="127" y="130" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Q</text>
+  <rect x="148" y="102" width="42" height="42" fill="#2a3346" stroke="#4b5563"/>
+  <rect x="190" y="102" width="42" height="42" fill="#202736" stroke="#4b5563"/>
+  <rect x="64" y="144" width="42" height="42" fill="#202736" stroke="#4b5563"/>
+  <rect x="106" y="144" width="42" height="42" fill="#2a3346" stroke="#4b5563"/>
+  <rect x="148" y="144" width="42" height="42" fill="#202736" stroke="#4b5563"/>
+  <rect x="190" y="144" width="42" height="42" fill="#133a33" stroke="#4b5563"/>
+  <text x="211" y="172" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Q</text>
+  <rect x="64" y="186" width="42" height="42" fill="#133a33" stroke="#4b5563"/>
+  <text x="85" y="214" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Q</text>
+  <rect x="106" y="186" width="42" height="42" fill="#202736" stroke="#4b5563"/>
+  <rect x="148" y="186" width="42" height="42" fill="#2a3346" stroke="#4b5563"/>
+  <rect x="190" y="186" width="42" height="42" fill="#202736" stroke="#4b5563"/>
+  <rect x="64" y="228" width="42" height="42" fill="#202736" stroke="#4b5563"/>
+  <rect x="106" y="228" width="42" height="42" fill="#2a3346" stroke="#4b5563"/>
+  <rect x="148" y="228" width="42" height="42" fill="#133a33" stroke="#4b5563"/>
+  <text x="169" y="256" text-anchor="middle" fill="#6ee7b7" font-family="Segoe UI, sans-serif" font-size="22" font-weight="700">Q</text>
+  <rect x="190" y="228" width="42" height="42" fill="#2a3346" stroke="#4b5563"/>
+  <rect x="280" y="102" width="540" height="168" rx="10" fill="#191e29" stroke="#58a6ff"/>
+  <text x="304" y="134" fill="#79c0ff" font-family="Consolas, monospace" font-size="15" font-weight="700">3 mảng đánh dấu O(1) tại ô (r, c):</text>
+  <text x="304" y="164" fill="#e6edf3" font-family="Consolas, monospace" font-size="14">1. Cột dọc:        !colUsed[c]</text>
+  <text x="304" y="192" fill="#6ee7b7" font-family="Consolas, monospace" font-size="14">2. Chéo chính (\): !diag1[r - c + N]</text>
+  <text x="304" y="220" fill="#f2cc60" font-family="Consolas, monospace" font-size="14">3. Chéo phụ (/):   !diag2[r + c]</text>
+  <text x="304" y="252" fill="#fca5a5" font-family="Segoe UI, sans-serif" font-size="13">Nhánh cận (TSP): Cắt nhánh ngay nếu curCost + remain * cmin &gt;= bestCost</text>
+
+</svg>

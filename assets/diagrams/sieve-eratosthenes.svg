@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Sàng nguyên tố Eratosthenes (N = 30)</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Chỉ duyệt i đến sqrt(N) = 5; bắt đầu gạch bội số từ j = i * i — Độ phức tạp O(N log log N)</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  <rect x="36" y="88" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="69" y="115" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">2</text>
+  <rect x="114" y="88" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="147" y="115" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">3</text>
+  <rect x="192" y="88" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="225" y="115" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">4</text>
+  <rect x="270" y="88" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="303" y="115" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">5</text>
+  <rect x="348" y="88" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="381" y="115" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">6</text>
+  <rect x="426" y="88" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="459" y="115" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">7</text>
+  <rect x="504" y="88" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="537" y="115" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">8</text>
+  <rect x="582" y="88" width="66" height="42" rx="6" fill="#332614" stroke="#f2cc60" stroke-width="1.5"/>
+  <text x="615" y="115" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">9</text>
+  <rect x="660" y="88" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="693" y="115" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">10</text>
+  <rect x="738" y="88" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="771" y="115" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">11</text>
+  <rect x="36" y="144" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="69" y="171" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">12</text>
+  <rect x="114" y="144" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="147" y="171" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">13</text>
+  <rect x="192" y="144" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="225" y="171" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">14</text>
+  <rect x="270" y="144" width="66" height="42" rx="6" fill="#332614" stroke="#f2cc60" stroke-width="1.5"/>
+  <text x="303" y="171" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">15</text>
+  <rect x="348" y="144" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="381" y="171" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">16</text>
+  <rect x="426" y="144" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="459" y="171" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">17</text>
+  <rect x="504" y="144" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="537" y="171" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">18</text>
+  <rect x="582" y="144" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="615" y="171" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">19</text>
+  <rect x="660" y="144" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="693" y="171" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">20</text>
+  <rect x="738" y="144" width="66" height="42" rx="6" fill="#332614" stroke="#f2cc60" stroke-width="1.5"/>
+  <text x="771" y="171" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">21</text>
+  <rect x="36" y="200" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="69" y="227" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">22</text>
+  <rect x="114" y="200" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="147" y="227" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">23</text>
+  <rect x="192" y="200" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="225" y="227" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">24</text>
+  <rect x="270" y="200" width="66" height="42" rx="6" fill="#2b2038" stroke="#c586c0" stroke-width="1.5"/>
+  <text x="303" y="227" text-anchor="middle" fill="#e9d5ff" font-family="Consolas, monospace" font-size="16" font-weight="700">25</text>
+  <rect x="348" y="200" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="381" y="227" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">26</text>
+  <rect x="426" y="200" width="66" height="42" rx="6" fill="#332614" stroke="#f2cc60" stroke-width="1.5"/>
+  <text x="459" y="227" text-anchor="middle" fill="#fde68a" font-family="Consolas, monospace" font-size="16" font-weight="700">27</text>
+  <rect x="504" y="200" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="537" y="227" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">28</text>
+  <rect x="582" y="200" width="66" height="42" rx="6" fill="#133a33" stroke="#4ec9b0" stroke-width="1.5"/>
+  <text x="615" y="227" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">29</text>
+  <rect x="660" y="200" width="66" height="42" rx="6" fill="#2b1c24" stroke="#f47067" stroke-width="1.5"/>
+  <text x="693" y="227" text-anchor="middle" fill="#fca5a5" font-family="Consolas, monospace" font-size="16" font-weight="700">30</text>
+  <rect x="36" y="264" width="16" height="16" rx="3" fill="#133a33" stroke="#4ec9b0"/>
+  <text x="60" y="277" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="13">Nguyên tố giữ lại</text>
+  <rect x="215" y="264" width="16" height="16" rx="3" fill="#2b1c24" stroke="#f47067"/>
+  <text x="239" y="277" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="13">Gạch bội của 2 (từ 4)</text>
+  <rect x="425" y="264" width="16" height="16" rx="3" fill="#332614" stroke="#f2cc60"/>
+  <text x="449" y="277" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="13">Gạch bội của 3 (từ 9)</text>
+  <rect x="635" y="264" width="16" height="16" rx="3" fill="#2b2038" stroke="#c586c0"/>
+  <text x="659" y="277" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="13">Gạch bội của 5 (từ 25)</text>
+
+</svg>

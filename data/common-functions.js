@@ -37,7 +37,17 @@ int main() {
     cout << '\\n';
     return 0;
 }`,
-    tags: ['sort', 'stable_sort', 'algorithm', 'greater']
+    tags: ['sort', 'stable_sort', 'algorithm', 'greater'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(nums = {-10, 3, -2, 7, -3})',
+      trace: [
+        'sort(v) sắp xếp {5, 2, 9, 1, 5, 6} tăng dần, rồi greater<>() đảo thành giảm dần.',
+        'stable_sort trên nums so sánh theo abs(a) < abs(b): |-2|=2, |3|=|-3|=3, |7|=7, |-10|=10.',
+        'Vì dùng stable_sort, 3 đứng trước -3 vẫn được giữ nguyên thứ tự tương đối ban đầu.'
+      ],
+      output: '-2 3 -3 7 -10'
+    }
   },
   {
     id: 'fn-binary-search-bounds',
@@ -73,7 +83,22 @@ int main() {
     cout << "So lan xuat hien cua " << x << ": " << (idxHigh - idxLow) << '\\n';
     return 0;
 }`,
-    tags: ['lower_bound', 'upper_bound', 'binary-search', 'algorithm']
+    tags: ['lower_bound', 'upper_bound', 'binary-search', 'algorithm'],
+    visual: {
+      src: './assets/diagrams/binary-search-bounds.svg',
+      alt: 'Phân biệt vị trí lower_bound và upper_bound trên mảng đã sắp xếp',
+      caption: 'lower_bound trả về phần tử đầu tiên >= x, upper_bound trả về phần tử đầu tiên > x.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = {10, 20, 20, 20, 35, 50}, x = 20)',
+      trace: [
+        'lower_bound tìm phần tử đầu tiên >= 20 -> trỏ vào a[1] (idxLow = 1).',
+        'upper_bound tìm phần tử đầu tiên > 20 -> trỏ vào a[4] = 35 (idxHigh = 4).',
+        'Số lần xuất hiện của 20 = idxHigh - idxLow = 4 - 1 = 3.'
+      ],
+      output: 'Vi tri dau tien >= 20: 1\nVi tri dau tien >  20: 4\nSo lan xuat hien cua 20: 3'
+    }
   },
   {
     id: 'fn-gcd',
@@ -105,7 +130,17 @@ int main() {
     cout << "__gcd    = " << __gcd(a, b) << '\\n';
     return 0;
 }`,
-    tags: ['gcd', 'lcm', '__gcd', 'numeric']
+    tags: ['gcd', 'lcm', '__gcd', 'numeric'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = 36, b = 48)',
+      trace: [
+        'std::gcd(36, 48): Euclid rút gọn (36, 48) -> (48, 36) -> (36, 12) -> (12, 0) = 12.',
+        'std::lcm(36, 48): (36 / 12) * 48 = 144 (an toàn không tràn trước khi chia).',
+        '__gcd(36LL, 48LL): trả về 12 (lưu ý hai tham số cùng kiểu long long).'
+      ],
+      output: 'std::gcd = 12\nstd::lcm = 144\n__gcd    = 12'
+    }
   },
   {
     id: 'fn-builtin-popcountll',
@@ -137,7 +172,18 @@ int main() {
     cout << "Is power of 2: " << (x > 0 && (x & (x - 1)) == 0) << '\\n';
     return 0;
 }`,
-    tags: ['bitmask', 'popcount', 'builtin', 'bitwise']
+    tags: ['bitmask', 'popcount', 'builtin', 'bitwise'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(x = 40 = 101000₂)',
+      trace: [
+        '__builtin_popcountll(40): đếm hai bit 1 ở vị trí 3 và 5 -> trả về 2.',
+        '__builtin_ctzll(40): đếm 3 số 0 ở cuối (...000) -> trả về 3.',
+        '63 - __builtin_clzll(40): chỉ số bit 1 cao nhất = 5 (2^5 = 32 <= 40).',
+        'Kiểm tra (40 & 39) == 0 -> false (0), vì 40 không phải lũy thừa của 2.'
+      ],
+      output: 'So bit 1: 2\nSo bit 0 o cuoi: 3\nBit 1 cao nhat: 5\nIs power of 2: 0'
+    }
   },
   {
     id: 'fn-next-permutation',
@@ -172,7 +218,17 @@ int main() {
 
     return 0;
 }`,
-    tags: ['permutation', 'bruteforce', 'algorithm', 'iota']
+    tags: ['permutation', 'bruteforce', 'algorithm', 'iota'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(n = 3, p = {1, 2, 3})',
+      trace: [
+        'iota(p) điền {1, 2, 3}; sort giữ trạng thái nhỏ nhất từ điển.',
+        'Lặp do-while: in {1, 2, 3} -> next_permutation sinh {1, 3, 2} -> {2, 1, 3} -> ... -> {3, 2, 1}.',
+        'Tại {3, 2, 1}, next_permutation trả về false và đưa p quay về {1, 2, 3}, kết thúc vòng lặp (3! = 6 cấu hình).'
+      ],
+      output: '1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1'
+    }
   },
   {
     id: 'fn-memset-fill',
@@ -208,7 +264,17 @@ int main() {
     cout << "cost[0] = " << cost[0] << '\\n';
     return 0;
 }`,
-    tags: ['memset', 'fill', 'initialization', 'dp']
+    tags: ['memset', 'fill', 'initialization', 'dp'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(khởi tạo distArr[105], dp[105][105], cost[10])',
+      trace: [
+        'memset(distArr, 0x3f, ...): gán mỗi byte = 0x3f -> mỗi int 4 byte thành 0x3f3f3f3f = 1061109567.',
+        'memset(dp, -1, ...): gán mỗi byte = 0xff -> mỗi long long 8 byte thành -1.',
+        'fill(cost.begin(), cost.end(), 42LL): gán chính xác từng phần tử bằng 42.'
+      ],
+      output: 'distArr[0] = 1061109567, dp[0][0] = -1\ncost[0] = 42'
+    }
   },
   {
     id: 'fn-string-stringstream',
@@ -253,6 +319,21 @@ int main() {
     cout << "Parsed: " << parsed << '\\n';
     return 0;
 }`,
-    tags: ['string', 'stringstream', 'getline', 'parsing']
+    tags: ['string', 'stringstream', 'getline', 'parsing'],
+    visual: {
+      src: './assets/diagrams/string-memory.svg',
+      alt: 'Minh họa bộ đệm stdin và tách từ bằng stringstream',
+      caption: 'stringstream tự động tách token phân cách bởi khoảng trắng; lưu ý nuốt \\n trước khi gọi getline.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(line = "10 25 40 100")',
+      trace: [
+        'stringstream ss(line) lần lượt trích xuất x = 10, 25, 40, 100 -> sum = 175.',
+        'text.find("program") tìm thấy vị trí pos = 12 -> text.substr(12, 7) = "program".',
+        'to_string(175) -> "175", stoll("175") -> 175LL.'
+      ],
+      output: 'Sum = 175\nSubstr: program\nParsed: 175'
+    }
   }
 ];

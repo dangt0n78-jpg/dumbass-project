@@ -41,6 +41,7 @@ const MOON_ICON = `
 
 const topicById = new Map(TOPICS.map((topic) => [topic.id, topic]));
 const copyTimers = new WeakMap();
+const replayTimers = new WeakMap();
 let scrollSpyObserver = null;
 
 const dom = {
@@ -180,6 +181,48 @@ function handleCopyClick(button) {
     });
 }
 
+function handleReplayTerminal(button) {
+  const terminal = button.closest('.terminal-window');
+  if (!terminal) return;
+
+  const existingTimers = replayTimers.get(terminal);
+  if (existingTimers) {
+    for (const id of existingTimers) clearTimeout(id);
+  }
+
+  const lines = Array.from(terminal.querySelectorAll('.trace-line'));
+  if (lines.length === 0) return;
+
+  for (const line of lines) {
+    line.classList.add('is-hidden');
+    line.classList.remove('is-active');
+  }
+
+  button.textContent = '⏳ Đang chạy...';
+  const timers = [];
+
+  lines.forEach((line, idx) => {
+    const timer = setTimeout(() => {
+      lines.forEach((l) => l.classList.remove('is-active'));
+      line.classList.remove('is-hidden');
+      line.classList.add('is-active');
+
+      if (idx === lines.length - 1) {
+        const doneTimer = setTimeout(() => {
+          line.classList.remove('is-active');
+          button.textContent = '▶ Chạy lại';
+          replayTimers.delete(terminal);
+        }, 400);
+        timers.push(doneTimer);
+      }
+    }, (idx + 1) * 220);
+
+    timers.push(timer);
+  });
+
+  replayTimers.set(terminal, timers);
+}
+
 function scrollToTopic(topicId) {
   const card = document.getElementById(`topic-${topicId}`);
   if (card) {
@@ -258,6 +301,12 @@ function bindEvents() {
     const copyBtn = e.target.closest('.copy-btn');
     if (copyBtn) {
       handleCopyClick(copyBtn);
+      return;
+    }
+
+    const replayBtn = e.target.closest('.btn-replay-terminal');
+    if (replayBtn) {
+      handleReplayTerminal(replayBtn);
       return;
     }
 

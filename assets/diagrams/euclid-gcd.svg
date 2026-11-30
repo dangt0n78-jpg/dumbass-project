@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Thuật toán Euclid &amp; Euclid mở rộng</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Thu gọn cặp (a, b) -&gt; (b, a % b) cho tới b = 0, rồi truy ngược nghiệm (x, y) của a*x + b*y = gcd(a, b)</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  
+  <rect x="36" y="96" width="175" height="68" rx="8" fill="#1b2638" stroke="#58a6ff"/>
+  <text x="123" y="124" text-anchor="middle" fill="#79c0ff" font-family="Consolas, monospace" font-size="16" font-weight="700">gcd(30, 18)</text>
+  <text x="123" y="148" text-anchor="middle" fill="#c9d1d9" font-family="Consolas, monospace" font-size="13">30 = 1*18 + 12</text>
+
+  <line x1="211" y1="130" x2="256" y2="130" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="260" y="96" width="175" height="68" rx="8" fill="#1b2638" stroke="#58a6ff"/>
+  <text x="347" y="124" text-anchor="middle" fill="#79c0ff" font-family="Consolas, monospace" font-size="16" font-weight="700">gcd(18, 12)</text>
+  <text x="347" y="148" text-anchor="middle" fill="#c9d1d9" font-family="Consolas, monospace" font-size="13">18 = 1*12 + 6</text>
+
+  <line x1="435" y1="130" x2="480" y2="130" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr-blue)"/>
+
+  <rect x="484" y="96" width="160" height="68" rx="8" fill="#1b2638" stroke="#58a6ff"/>
+  <text x="564" y="124" text-anchor="middle" fill="#79c0ff" font-family="Consolas, monospace" font-size="16" font-weight="700">gcd(12, 6)</text>
+  <text x="564" y="148" text-anchor="middle" fill="#c9d1d9" font-family="Consolas, monospace" font-size="13">12 = 2*6 + 0</text>
+
+  <line x1="644" y1="130" x2="686" y2="130" stroke="#4ec9b0" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <rect x="690" y="96" width="134" height="68" rx="8" fill="#133a33" stroke="#4ec9b0"/>
+  <text x="757" y="124" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="16" font-weight="700">gcd(6, 0)</text>
+  <text x="757" y="148" text-anchor="middle" fill="#6ee7b7" font-family="Consolas, monospace" font-size="13">g = 6, x=1, y=0</text>
+
+  <rect x="36" y="198" width="788" height="78" rx="10" fill="#1c212b" stroke="#f2cc60" stroke-width="1.5"/>
+  <text x="430" y="227" text-anchor="middle" fill="#f2cc60" font-family="Consolas, monospace" font-size="15" font-weight="700">Truy ngược extGcd: x = y1, y = x1 - (a / b) * y1  ==&gt;  30*(-1) + 18*(2) = 6</text>
+  <text x="430" y="254" text-anchor="middle" fill="#c9d1d9" font-family="Segoe UI, sans-serif" font-size="14">An toàn tránh tràn LCM: (a / gcd(a, b)) * b  |  Nghịch đảo mod M khi gcd(a, M) == 1: (x % M + M) % M</text>
+
+</svg>

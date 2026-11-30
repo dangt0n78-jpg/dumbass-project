@@ -44,7 +44,17 @@ int main() {
     sv.display();
     return 0;
 }`,
-    tags: ['ptit', 'oop', 'class', 'encapsulation', 'constructor']
+    tags: ['ptit', 'oop', 'class', 'encapsulation', 'constructor'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(SinhVien("B23DCCN001", "Nguyen Van A", 3.55))',
+      trace: [
+        'Constructor khởi tạo ma = "B23DCCN001", ten = "Nguyen Van A", gpa = 3.55.',
+        'setGpa(3.75) kiểm tra 0.0 <= 3.75 <= 4.0 hợp lệ -> cập nhật gpa = 3.75.',
+        'display() in thông tin định dạng gpa với setprecision(2).'
+      ],
+      output: 'B23DCCN001 | Nguyen Van A | 3.75'
+    }
   },
   {
     id: 'ptit-oop-operator-overloading',
@@ -105,7 +115,17 @@ int main() {
     cout << "b < a ? " << (b < a) << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'oop', 'operator-overloading', 'friend']
+    tags: ['ptit', 'oop', 'operator-overloading', 'friend'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = 1/3, b = 1/6)',
+      trace: [
+        'Constructor rút gọn a = 1/3, b = 1/6.',
+        'a + b gọi operator+: tính PhanSo(1*6 + 1*3, 3*6) = PhanSo(9, 18) -> tự rút gọn thành 1/2.',
+        'b < a gọi operator<: 1*3 < 1*6 (3 < 6) -> true (1).'
+      ],
+      output: '1/3 + 1/6 = 1/2\nb < a ? 1'
+    }
   },
   {
     id: 'ptit-oop-inheritance',
@@ -160,6 +180,21 @@ int main() {
     sv.inThongTin();
     return 0;
 }`,
-    tags: ['ptit', 'oop', 'inheritance', 'virtual', 'override']
+    tags: ['ptit', 'oop', 'inheritance', 'virtual', 'override'],
+    visual: {
+      src: './assets/diagrams/oop-inheritance-vtable.svg',
+      alt: 'Sơ đồ kế thừa lớp Nguoi -> SinhVien và ghi đè virtual',
+      caption: 'Lớp con SinhVien kế thừa protected ten, namSinh từ Nguoi và override hàm ảo inThongTin().'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(SinhVien("Tran Minh B", 2005, "B23DCCN123", 3.60))',
+      trace: [
+        'Constructor SinhVien gọi trước constructor lớp cha Nguoi("Tran Minh B", 2005).',
+        'Khởi tạo thuộc tính riêng maSV = "B23DCCN123", gpa = 3.60.',
+        'sv.inThongTin() gọi bản override ở SinhVien, bên trong tái sử dụng Nguoi::inThongTin().'
+      ],
+      output: 'B23DCCN123 - Tran Minh B (2005) - GPA: 3.60'
+    }
   }
 ];

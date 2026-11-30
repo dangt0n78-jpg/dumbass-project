@@ -8,31 +8,43 @@ Thực thi kế hoạch kỹ thuật dưới đây vào mã nguồn hiện tại
 ---
 
 ## Mục tiêu thực thi
-Cập nhật logo trang web và favicon tab trình duyệt thành logo C++ chuẩn Wikipedia, bổ sung đầy đủ bộ học phần Lập trình C++ PTIT và Cấu trúc dữ liệu & Giải thuật (DSA PTIT), sau đó commit và push toàn bộ lên Git repository đã cấu hình.
+Mở rộng layout vùng nội dung chính kéo giãn hết chiều ngang bên phải, bổ sung khung Terminal mô phỏng quá trình biên dịch/chạy từng bước dưới mỗi hướng dẫn, thêm hình ảnh/sơ đồ minh họa trực quan cho các chủ đề kiến thức, và push toàn bộ lên Git repository không lỗi.
 
 ## Phạm vi file cần tác động
-- `assets/cpp-logo.svg`: Tạo mới file SVG chuẩn xác theo mẫu `ISO_C++_Logo.svg` của Wikipedia.
-- `index.html`: Cập nhật `<link rel="icon">` cho tab trình duyệt và thẻ `<img>` logo trên thanh header trỏ tới `./assets/cpp-logo.svg`.
-- `css/layout.css` & `css/components.css`: Tinh chỉnh kích thước `.brand-logo` (cao `34px`, giữ tỷ lệ) và đảm bảo Sidebar có `overflow-y: auto` cùng nhãn phân nhóm danh mục rõ ràng.
-- `data/ptit-cpp-basic.js`: Tạo mới dữ liệu học phần **Lập trình C++ cơ bản (PTIT)**.
-- `data/ptit-strings.js`: Tạo mới dữ liệu học phần **Xử lý xâu ký tự (PTIT)**.
-- `data/ptit-arrays-pointers.js`: Tạo mới dữ liệu học phần **Mảng và Con trỏ (PTIT)**.
-- `data/ptit-structs.js`: Tạo mới dữ liệu học phần **Cấu trúc và Mảng cấu trúc (PTIT)**.
-- `data/ptit-oop.js`: Tạo mới dữ liệu học phần **Lớp và Đối tượng (PTIT)**.
-- `data/ptit-sorting-searching.js`: Tạo mới dữ liệu học phần **Kỹ thuật sắp xếp và tìm kiếm (PTIT)**.
-- `data/ptit-dsa-core.js`: Tạo mới dữ liệu tổng hợp **DSA PTIT** (Sinh kế tiếp, Quay lui & Nhánh cận, Tham lam, Chia để trị, Quy hoạch động, Stack/Queue/Deque, Đồ thị DFS/BFS & Cây nhị phân/BST).
-- `data/index.js`: Import và đăng ký toàn bộ 7 module mới vào `CATEGORIES` và `TOPICS` (kèm thuộc tính `group` để phân tách nhóm `C++ Thi Đấu` và `Lộ Trình C++ & DSA PTIT`).
-- `js/render.js`: Cập nhật hàm render Sidebar để hiển thị tiêu đề phân nhóm (`group`) giữa cụm kiến thức thi đấu và cụm học phần PTIT, đồng thời giữ nguyên cơ chế hiển thị toàn bộ thẻ kiến thức ở vùng đọc chính.
+- `css/layout.css`: Gỡ bỏ giới hạn `max-width` cố định (như `960px`) trên `.main-content`, `.content-wrapper`, `.topics-feed` để nội dung và chữ trải đều toàn bộ chiều rộng bên phải Sidebar.
+- `css/components.css`: Cập nhật `.topic-card` thành `width: 100%; max-width: none;`, bổ sung style cho `.topic-visual` (khung ảnh minh họa) và `.terminal-window` (giao diện terminal tối màu kèm nút Replay Trace, badge Stdin/Trace/Stdout).
+- `assets/diagrams/*.svg` (và/hoặc `.png`): Tạo và/hoặc tải về bộ sơ đồ minh họa kỹ thuật cho các chủ đề trọng tâm (Sàng nguyên tố, Lũy thừa nhị phân, Con trỏ & Bộ nhớ Stack/Heap, Mảng cộng dồn, Danh sách liên kết/Stack/Queue, Sắp xếp Merge/Quick Sort, Tìm kiếm nhị phân, Cây nhị phân/BST, Đồ thị DFS/BFS, Bảng Quy hoạch động, OOP Kế thừa).
+- `js/highlighter.js`: Đảm bảo hàm `escapeHtml(str)` được `export` công khai để tái sử dụng cho nội dung Terminal.
+- `data/number-theory.js`, `data/syntax-stl.js`, `data/common-functions.js`, `data/tle-optimization.js`, `data/ptit-cpp-basic.js`, `data/ptit-strings.js`, `data/ptit-arrays-pointers.js`, `data/ptit-structs.js`, `data/ptit-oop.js`, `data/ptit-sorting-searching.js`, `data/ptit-dsa-core.js`: Bổ sung trường `terminal` (gồm `command`, `input`, `trace`, `output`) cho **tất cả** các topic, và bổ sung trường `visual` (`src`, `alt`, `caption`) cho các chủ đề trực quan/thuật toán/cấu trúc dữ liệu.
+- `js/render.js`: Cập nhật hàm render mỗi `.topic-card` để hiển thị khung `.topic-visual` (nếu topic có `visual`) và khối `.terminal-window` ngay bên dưới khối code C++.
+- `js/app.js`: Bổ sung event listener xử lý nút `.btn-replay-terminal` để chạy hiệu ứng từng dòng `trace` khi người dùng bấm chạy lại.
 
 ## Các bước triển khai cụ thể
-1. Kiểm tra `git status` và `git remote -v` để nắm trạng thái diff hiện tại và xác nhận branch/remote đang kết nối.
-2. Tạo thư mục `assets/` và tạo file `assets/cpp-logo.svg` với mã SVG chính xác của logo C++ Wikipedia:
-   ```xml
-   <svg xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)" viewBox="0 0 306 344">
-     <path fill="#00599C" d="M165.4 3.4a25 25 0 0 0-24.8 0L12.4 77.4A25 25 0 0 0 0 99v146a25 25 0 0 0 12.4 21.6l128.2 74a25 25 0 0 0 24.8 0l128.2-74A25 25 0 0 0 306 245V99a25 25 0 0 0-12.4-21.6L165.4 3.4z"/>
-     <path fill="#659AD2" d="M165.4 3.4a25 25 0 0 0-24.8 0L12.4 77.4A25 25 0 0 0 0 99v146c0 4.2 1.1 8.3 3.1 11.9L153 172 302.9 87.1A24.8 24.8 0 0 0 293.6 77.4L165.4 3.4z"/>
-     <path fill="#004482" d="M3.1 256.9a25 25 0 0 0 9.3 9.7l128.2 74a25 25 0 0 0 24.8 0l128.2-74a25 25 0 0 0 9.3-9.7L153 172 3.1 256.9z"/>
-     <path fill="#FFFFFF" d="M241.3 121A102 102 0 1 0 241.3 223L197.2 197.5A51 51 0 1 1 197.2 146.5Z"/>
-     <path fill="#FFFFFF" d="M215 166.3h34v11.4h-34zm11.3-11.3h11.4v34h-11.4zm30.7 11.3h34v11.4h-34zm11.3-11.3h11.4v34h-11.4z"/>
-   </svg>
-Cập nhật index.html:Thêm <link rel="icon" type="image/svg+xml" href="./assets/cpp-logo.svg" /> trong <head>.Thay icon logo cũ trong .topbar bằng <img src="./assets/cpp-logo.svg" alt="C++ Logo" class="brand-logo" /> đi kèm tên trang web.Tạo 7 file dữ liệu trong data/ tuân thủ nghiêm ngặt schema { id, category, title, complexity, summary, keyPoints, code, tags }:data/ptit-cpp-basic.js: Kiểu dữ liệu & chống tràn số 1LL, Vòng lặp & xử lý đa bộ test while(t--), Hàm & truyền tham chiếu, Đệ quy cơ bản.data/ptit-strings.js: Nhập xâu chuẩn với cin.ignore() + getline, Chuẩn hóa họ tên & tách từ bằng stringstream, Đếm tần suất ký tự & Xâu đối xứng, Cộng/Trừ/Chia dư số nguyên lớn bằng string.data/ptit-arrays-pointers.js: Mảng đánh dấu & Mảng cộng dồn 1D/2D, Thuật toán Kadane, Ma trận xoắn ốc & Xoay ma trận 90 độ, Con trỏ & Cấp phát động new/delete[].data/ptit-structs.js: Khai báo struct (Phân số, Sinh viên, Thí sinh) & chuẩn hóa dữ liệu, Mảng cấu trúc & Sắp xếp đa tiêu chí bằng nạp chồng operator<.data/ptit-oop.js: class, Đóng gói private/public & Constructor, Nạp chồng toán tử nhập/xuất/cộng/so sánh (>>, <<, +, <), Kế thừa cơ bản.data/ptit-sorting-searching.js: Các thuật toán sắp xếp cơ bản (Interchange, Selection, Bubble, Insertion Sort), Merge Sort & Quick Sort, Tìm kiếm nhị phân (Binary Search, lower_bound, upper_bound), Chặt nhị phân trên đáp án (Binary Search on Answer).data/ptit-dsa-core.js: Thuật toán Sinh kế tiếp (nhị phân, tổ hợp, hoán vị), Quay lui & Nhánh cận (N-Queens, Mê cung, TSP), Giải thuật Tham lam (Đổi tiền, Sắp xếp công việc, Nối dây), Chia để trị & Lũy thừa ma trận tính Fibonacci $O(\log N)$, Quy hoạch động (Cái túi 0/1, LIS, LCS, Tổng tập con), Ngăn xếp & Hàng đợi (Dấu ngoặc đúng, Biểu thức hậu tố, Next Greater Element, Sliding Window Deque), Đồ thị (DFS, BFS, thành phần liên thông, đường đi) & Cây nhị phân (NLR/LNR/LRN, BST).Cập nhật data/index.js và js/render.js để nạp toàn bộ 7 danh mục mới vào CATEGORIES và TOPICS, hiển thị nhóm danh mục trên Sidebar và giữ nguyên cỡ chữ lớn (18px), khoảng cách dòng rộng (1.8).Chạy kiểm tra cú pháp toàn bộ file JS và kiểm tra giao diện trên trình duyệt, sau đó thực hiện git add ., git commit -m "feat: update Wikipedia C++ logo and add PTIT C++ & DSA curriculum", và git push lên remote repository đã cấu hình.Ràng buộc & Edge cases cần giữGiữ nguyên hệ thống typography cỡ lớn (18px body, 16px code, line-height: 1.8, letter-spacing: 0.02em) và phong cách UI YouTube hiện có, không làm hỏng Dark/Light mode.Mọi đoạn code C++ mới đều đi qua highlightCpp() trong js/highlighter.js nên tuyệt đối không tự ý escape HTML sẵn trong chuỗi code của file data/*.js (để tránh lỗi double-escape &amp;lt;).Đảm bảo git push thành công lên remote repo đã thiết lập trước đó; nếu có thay đổi chưa commit từ phiên trước thì kiểm tra diff sạch sẽ trước khi commit.Lệnh kiểm tra / Verify sau khi sửanode --check js/highlighter.js js/state.js js/render.js js/app.js data/index.js data/number-theory.js data/syntax-stl.js data/common-functions.js data/tle-optimization.js data/ptit-cpp-basic.js data/ptit-strings.js data/ptit-arrays-pointers.js data/ptit-structs.js data/ptit-oop.js data/ptit-sorting-searching.js data/ptit-dsa-core.jsgit status && git push
+1. **Chỉnh sửa Layout Full-Width (`css/layout.css` & `css/components.css`)**:
+   - Kiểm tra tất cả các selector giới hạn chiều rộng trong `css/layout.css` và `css/components.css` (ví dụ `.main-content`, `.topics-container`, `.topic-card`), đổi sang `width: 100%; max-width: 100%;` với `padding` hai bên hợp lý (`24px`) để chữ và thẻ kiến thức trải hết sang phần trống bên phải màn hình, hoạt động tốt cả khi Sidebar mở (`280px`) lẫn thu gọn.
+2. **Tạo và tải bộ hình ảnh minh họa (`assets/diagrams/`)**:
+   - Tạo thư mục `assets/diagrams/`.
+   - Tải các sơ đồ thuật toán chuẩn từ Wikimedia Commons (dùng `curl -fL` và kiểm tra file hợp lệ, không phải trang lỗi HTML) hoặc vẽ các sơ đồ SVG kỹ thuật độ nét cao, nền tối hài hòa với giao diện (tối thiểu 15–20 sơ đồ bao phủ Lý thuyết số, Con trỏ/Mảng, STL containers, Sắp xếp, Tìm kiếm nhị phân, Quay lui, Quy hoạch động, Stack/Queue, Đồ thị DFS/BFS, Cây BST, OOP).
+3. **Cập nhật `js/highlighter.js`, `js/render.js` và `js/app.js`**:
+   - Export `escapeHtml` từ `js/highlighter.js`.
+   - Trong `js/render.js`, khi render từng topic card:
+     - Nếu có `topic.visual`, render khối `<figure class="topic-visual"><img src="..." alt="..." loading="lazy" onerror="this.closest('.topic-visual').style.display='none'"><figcaption>...</figcaption></figure>`.
+     - Nếu có `topic.terminal`, render khối `<div class="terminal-window">` ngay dưới khung code, bao gồm thanh tiêu đề terminal (`bash — C++ Execution`), nút `<button class="btn-replay-terminal" type="button">▶ Chạy lại</button>`, dòng lệnh `$ {command}`, khối `Input (Stdin)`, danh sách các bước thực thi `Execution Trace` (diễn giải chi tiết giá trị biến/bộ nhớ thay đổi thế nào), và khối `Output (Stdout)`. Toàn bộ chuỗi trong terminal bắt buộc phải đi qua `escapeHtml()`.
+   - Trong `js/app.js`, thêm event delegation cho `.btn-replay-terminal`: tạm ẩn các dòng `.trace-line` của terminal đó rồi hiển thị tuần tự từng dòng mỗi `220ms` kèm hiệu ứng highlight dòng đang chạy.
+4. **Cập nhật toàn bộ 11 file dữ liệu trong `data/*.js`**:
+   - Bổ sung object `terminal: { command, input, trace: [...], output }` sát thực tế, dễ hiểu cho mọi bài trong cả 11 file dữ liệu.
+   - Gắn `visual: { src, alt, caption }` trỏ đúng tới các file đã tạo trong `assets/diagrams/` cho các chủ đề tương ứng.
+5. **Kiểm tra toàn diện & Push Git**:
+   - Chạy `node --check` trên toàn bộ file JS.
+   - Viết một lệnh kiểm tra nhanh bằng Node.js để xác nhận 100% đường dẫn `visual.src` trong `data/*.js` đều tồn tại thực tế trên ổ đĩa và mọi topic đều có `terminal`.
+   - Thực hiện `git status`, `git add .`, `git commit -m "feat: full-width layout, step-by-step execution terminals, and visual diagrams"`, và `git push`.
+
+## Ràng buộc & Edge cases cần giữ
+- Tuyệt đối không tự ý escape HTML trong chuỗi dữ liệu của `data/*.js`; việc escape HTML cho code và terminal phải do `js/highlighter.js` đảm nhận tập trung để tránh lỗi hiển thị `&amp;lt;`.
+- Mọi ảnh trong `visual.src` phải là đường dẫn cục bộ `./assets/diagrams/...` đã được xác minh tồn tại và không rỗng, kèm handler `onerror` ẩn gọn gàng để đảm bảo 0% lỗi vỡ ảnh trên trình duyệt.
+- Giữ nguyên cỡ chữ lớn (`18px` body, `16px` code) và khoảng cách dòng rộng (`1.8`) đã thiết lập trước đó.
+
+## Lệnh kiểm tra / Verify sau khi sửa
+- `node --check js/highlighter.js js/state.js js/render.js js/app.js data/index.js data/number-theory.js data/syntax-stl.js data/common-functions.js data/tle-optimization.js data/ptit-cpp-basic.js data/ptit-strings.js data/ptit-arrays-pointers.js data/ptit-structs.js data/ptit-oop.js data/ptit-sorting-searching.js data/ptit-dsa-core.js`
+- `node --input-type=module -e "import fs from 'fs'; import { TOPICS } from './data/index.js'; const missingImg = TOPICS.filter(t => t.visual && !fs.existsSync(t.visual.src)); const missingTerm = TOPICS.filter(t => !t.terminal || !t.terminal.trace?.length); console.log({ total: TOPICS.length, missingImg: missingImg.map(t=>t.id), missingTerm: missingTerm.map(t=>t.id) }); if (missingImg.length || missingTerm.length) process.exit(1);"`
+- `git status && git add . && git commit -m "feat: full-width layout, execution trace terminals, and visual diagrams" && git push`

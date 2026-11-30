@@ -44,7 +44,22 @@ int main() {
     cout << "Rect sum = " << rect << '\\n';
     return 0;
 }`,
-    tags: ['ptit', 'arrays', 'prefix-sum', 'frequency-array']
+    tags: ['ptit', 'arrays', 'prefix-sum', 'frequency-array'],
+    visual: {
+      src: './assets/diagrams/prefix-sum-2d.svg',
+      alt: 'Sơ đồ bao hàm - loại trừ trong Mảng cộng dồn 2D',
+      caption: 'Công thức 4 góc p[r2][c2] - p[r1-1][c2] - p[r2][c1-1] + p[r1-1][c1-1] cho kết quả trong O(1).'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = [2, 4, 1, 7, 3] | g = [[1,2,3],[4,5,6]], truy vấn (1,2)..(2,3))',
+      trace: [
+        'Mảng cộng dồn 1D: pref = [0, 2, 6, 7, 14, 17] -> Sum [2..4] = pref[4] - pref[1] = 14 - 2 = 12.',
+        'Mảng cộng dồn 2D: p[2][3] = 21, p[0][3] = 0, p[2][1] = 5, p[0][1] = 0.',
+        'Rect sum (1,2)..(2,3) = 21 - 0 - 5 + 0 = 16 (chính là 2 + 3 + 5 + 6).'
+      ],
+      output: 'Sum [2..4] = 12\nRect sum = 16'
+    }
   },
   {
     id: 'ptit-arr-kadane',
@@ -79,7 +94,24 @@ int main() {
     cout << "Max subarray sum = " << maxSubarraySum(a) << '\\n'; // 6
     return 0;
 }`,
-    tags: ['ptit', 'arrays', 'kadane', 'subarray']
+    tags: ['ptit', 'arrays', 'kadane', 'subarray'],
+    visual: {
+      src: './assets/diagrams/kadane-subarray.svg',
+      alt: 'Diễn biến giá trị cur và best trong thuật toán Kadane',
+      caption: 'Tại mỗi phần tử, chọn nối tiếp dãy trước (cur + a[i]) hoặc bắt đầu dãy mới (a[i]).'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = {-2, 1, -3, 4, -1, 2, 1, -5, 4})',
+      trace: [
+        'Khởi tạo cur = -2, best = -2.',
+        'i = 1 (1): cur = max(1, -1) = 1, best = 1; i = 2 (-3): cur = -2.',
+        'i = 3 (4): cur = max(4, 2) = 4, best = 4; i = 4 (-1): cur = 3.',
+        'i = 5 (2): cur = 5, best = 5; i = 6 (1): cur = 6, best = 6.',
+        'i = 7 (-5): cur = 1; i = 8 (4): cur = 5 -> kết quả best = 6.'
+      ],
+      output: 'Max subarray sum = 6'
+    }
   },
   {
     id: 'ptit-arr-spiral-rotate-matrix',
@@ -140,7 +172,22 @@ int main() {
     cout << "Top-left after rotate: " << a[0][0] << '\\n'; // 7
     return 0;
 }`,
-    tags: ['ptit', 'matrix', 'spiral', 'rotate']
+    tags: ['ptit', 'matrix', 'spiral', 'rotate'],
+    visual: {
+      src: './assets/diagrams/spiral-rotate-matrix.svg',
+      alt: 'Sơ đồ duyệt xoắn ốc 4 biên và xoay ma trận 90 độ in-place',
+      caption: 'Thu hẹp 4 biên (top, bottom, left, right) cho xoắn ốc; chuyển vị rồi đảo từng hàng để xoay 90°.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(a = [[1,2,3],[4,5,6],[7,8,9]])',
+      trace: [
+        'spiralOrder: biên ngoài đi 1 2 3 -> 6 9 -> 8 7 -> 4, tâm còn lại 5.',
+        'rotate90Clockwise Bước 1 (chuyển vị): hàng 0 thành [1, 4, 7], hàng 1 [2, 5, 8], hàng 2 [3, 6, 9].',
+        'rotate90Clockwise Bước 2 (đảo mỗi hàng): hàng 0 thành [7, 4, 1] -> a[0][0] = 7.'
+      ],
+      output: '1 2 3 6 9 8 7 4 5\nTop-left after rotate: 7'
+    }
   },
   {
     id: 'ptit-ptr-dynamic-memory',
@@ -177,6 +224,22 @@ int main() {
     arr = nullptr;
     return 0;
 }`,
-    tags: ['ptit', 'pointers', 'dynamic-memory', 'new-delete']
+    tags: ['ptit', 'pointers', 'dynamic-memory', 'new-delete'],
+    visual: {
+      src: './assets/diagrams/pointers-stack-heap.svg',
+      alt: 'Phân bố bộ nhớ Stack và Heap với con trỏ new/delete[]',
+      caption: 'Con trỏ trên Stack giữ địa chỉ vùng nhớ cấp phát động new int[5] trên Heap và cần delete[] sau khi dùng.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(x = 10, *p = &x, n = 5)',
+      trace: [
+        'p giữ địa chỉ của x; gán *p = 25 làm x đổi trực tiếp từ 10 thành 25.',
+        'new int[5] cấp phát 5 phần tử int trên Heap; gán *(arr + i) = (i + 1) * 10.',
+        'In 10 20 30 40 50 và x = 25.',
+        'Gọi delete[] arr; arr = nullptr; giải phóng vùng Heap an toàn, không rò rỉ bộ nhớ.'
+      ],
+      output: '10 20 30 40 50\nx = 25'
+    }
   }
 ];

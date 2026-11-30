@@ -48,7 +48,18 @@ int main() {
     while (t--) solve();
     return 0;
 }`,
-    tags: ['template', 'boilerplate', 'cpp17', 'fast-io']
+    tags: ['template', 'boilerplate', 'cpp17', 'fast-io'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 -Wall main.cpp -o main && ./main',
+      input: '5\n30 10 50 20 40',
+      trace: [
+        'Bật Fast I/O: ios_base::sync_with_stdio(false); cin.tie(nullptr);.',
+        'Đọc n = 5 và mảng a = {30, 10, 50, 20, 40}.',
+        'sort(all(a)) sắp xếp tại chỗ thành {10, 20, 30, 40, 50}.',
+        'In từng phần tử cách nhau dấu cách, phần tử cuối (i + 1 == n) in ký tự \\n.'
+      ],
+      output: '10 20 30 40 50'
+    }
   },
   {
     id: 'stl-vector',
@@ -87,7 +98,23 @@ int main() {
     dp[1][2] = 99;
     return 0;
 }`,
-    tags: ['vector', 'stl', 'unique', 'compression']
+    tags: ['vector', 'stl', 'unique', 'compression'],
+    visual: {
+      src: './assets/diagrams/stl-containers.svg',
+      alt: 'So sánh cấu trúc bộ nhớ vector, set/map và priority_queue',
+      caption: 'vector lưu mảng liền kề (truy cập O(1), cache-friendly), khác với cây đỏ-đen và heap.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(v = {30, 10, 20, 10, 30, 40})',
+      trace: [
+        'Sao chép vals = v rồi sort -> {10, 10, 20, 30, 30, 40}.',
+        'unique(vals) dồn các giá trị phân biệt {10, 20, 30, 40} lên đầu; erase cắt bỏ phần đuôi.',
+        'Ánh xạ qua lower_bound: 30 -> id 2, 10 -> id 0, 20 -> id 1, 40 -> id 3.',
+        'Khởi tạo ma trận dp[3][4] toàn -1 và gán dp[1][2] = 99.'
+      ],
+      output: '30 -> compressed id 2\n10 -> compressed id 0\n20 -> compressed id 1\n10 -> compressed id 0\n30 -> compressed id 2\n40 -> compressed id 3'
+    }
   },
   {
     id: 'stl-set-multiset',
@@ -129,7 +156,23 @@ int main() {
     }
     return 0;
 }`,
-    tags: ['set', 'multiset', 'stl', 'rbtree']
+    tags: ['set', 'multiset', 'stl', 'rbtree'],
+    visual: {
+      src: './assets/diagrams/binary-tree-bst.svg',
+      alt: 'Minh họa cấu trúc cây tìm kiếm cân bằng cho set/multiset',
+      caption: 'set và multiset lưu phần tử trên cây đỏ-đen tự cân bằng (BST) giúp duyệt LNR luôn có thứ tự tăng dần.'
+    },
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(ms = {10, 20, 20, 30, 50})',
+      trace: [
+        'ms.find(20) trả về iterator trỏ tới bản sao 20 đầu tiên.',
+        'ms.erase(it) chỉ xóa đúng 1 phần tử 20 -> ms còn {10, 20, 30, 50}.',
+        'ms.lower_bound(25) trả về iterator tới 30 (phần tử đầu tiên >= 25).',
+        '*ms.begin() = 10 (nhỏ nhất), *ms.rbegin() = 50 (lớn nhất).'
+      ],
+      output: 'First >= 25: 30\nMin = 10, Max = 50'
+    }
   },
   {
     id: 'stl-map-unordered',
@@ -168,7 +211,18 @@ int main() {
     }
     return 0;
 }`,
-    tags: ['map', 'unordered_map', 'stl', 'frequency']
+    tags: ['map', 'unordered_map', 'stl', 'frequency'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(words = {"cpp", "stl", "cpp", "tle", "stl", "cpp"})',
+      trace: [
+        'Duyệt từng chuỗi w: ++freq[w] tăng đếm trong map<string, int>.',
+        'freq.find("abc") == freq.end() -> xác nhận "abc" không tồn tại mà không chèn khóa rác.',
+        'map tự sắp xếp khóa theo thứ tự từ điển: "cpp" -> "stl" -> "tle".',
+        'Structured binding const auto &[word, cnt] in ra từng cặp key-value.'
+      ],
+      output: '\'abc\' khong co trong map\ncpp: 3\nstl: 2\ntle: 1'
+    }
   },
   {
     id: 'stl-priority-queue',
@@ -217,7 +271,17 @@ int main() {
     cout << "Best node: " << pq.top().u << " (dist=" << pq.top().dist << ")\\n";
     return 0;
 }`,
-    tags: ['priority_queue', 'heap', 'dijkstra', 'stl']
+    tags: ['priority_queue', 'heap', 'dijkstra', 'stl'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(minHeap: {30, 10, 20} | pq: {(1, 100), (2, 25)})',
+      trace: [
+        'Đẩy 30, 10, 20 vào minHeap dùng greater<int>: phần tử nhỏ nhất (10) nổi lên đỉnh.',
+        'Đẩy Node{1, 100} và Node{2, 25} vào pq dùng CompareNode (a.dist > b.dist).',
+        'Vì 100 > 25 trả về true, Node{1, 100} có độ ưu tiên thấp hơn -> Node{2, 25} lên đỉnh top().'
+      ],
+      output: 'Min-Heap top: 10\nBest node: 2 (dist=25)'
+    }
   },
   {
     id: 'stl-pair-tuple-sort',
@@ -263,6 +327,16 @@ int main() {
     cout << code << ' ' << name << ' ' << gpa << '\\n';
     return 0;
 }`,
-    tags: ['pair', 'tuple', 'struct', 'comparator', 'sort']
+    tags: ['pair', 'tuple', 'struct', 'comparator', 'sort'],
+    terminal: {
+      command: 'g++ -std=c++17 -O2 main.cpp -o main && ./main',
+      input: '(jobs: {#1(4,20), #2(2,50), #3(4,50), #4(1,10)})',
+      trace: [
+        'So sánh #2 và #3: cùng profit = 50 -> xét deadline: 2 < 4 nên #2 đứng trước #3.',
+        'Tiếp theo là #1 (profit = 20), cuối cùng là #4 (profit = 10).',
+        'Giải nén tuple {101, "An", 9.5} bằng auto [code, name, gpa] = student.'
+      ],
+      output: 'Job #2 profit=50 deadline=2\nJob #3 profit=50 deadline=4\nJob #1 profit=20 deadline=4\nJob #4 profit=10 deadline=1\n101 An 9.5'
+    }
   }
 ];

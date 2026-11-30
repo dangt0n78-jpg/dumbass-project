@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 310" width="860" height="310">
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ec9b0"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f2cc60"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="860" height="310" rx="12" fill="#14171f" stroke="#2b3240" stroke-width="2"/>
+  <text x="26" y="34" fill="#f0f6fc" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="18" font-weight="700">Ngăn xếp &amp; Hàng đợi hai đầu đơn điệu (O(N))</text>
+  <text x="26" y="56" fill="#8b949e" font-family="Segoe UI, Roboto, Arial, sans-serif" font-size="13">Mỗi phần tử chỉ được đẩy vào và lấy ra tối đa 1 lần nên tổng thời gian luôn tuyến tính O(N)</text>
+  <line x1="24" y1="68" x2="836" y2="68" stroke="#262c38" stroke-width="1.5"/>
+  
+  <rect x="34" y="92" width="388" height="184" rx="10" fill="#261f32" stroke="#c586c0"/>
+  <text x="228" y="120" text-anchor="middle" fill="#e9d5ff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Monotonic Stack (Next Greater Element)</text>
+  <text x="54" y="152" fill="#c9d1d9" font-family="Consolas, monospace" font-size="13">Input: [4, 5, 2, 25, 7, 8]</text>
+  <text x="54" y="180" fill="#f2cc60" font-family="Consolas, monospace" font-size="13">Khi a[i] &gt; a[st.top()]:</text>
+  <text x="54" y="206" fill="#6ee7b7" font-family="Consolas, monospace" font-size="13">  res[st.top()] = a[i]; st.pop();</text>
+  <text x="54" y="244" fill="#fff" font-family="Consolas, monospace" font-size="14" font-weight="700">Output: [5, 25, 25, -1, 8, -1]</text>
+
+  <rect x="440" y="92" width="388" height="184" rx="10" fill="#1b2638" stroke="#58a6ff"/>
+  <text x="634" y="120" text-anchor="middle" fill="#79c0ff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="700">Sliding Window Max (Deque, k = 3)</text>
+  <text x="460" y="152" fill="#fca5a5" font-family="Consolas, monospace" font-size="13">1. pop_front() nếu dq.front() &lt;= i - k</text>
+  <text x="460" y="180" fill="#f2cc60" font-family="Consolas, monospace" font-size="13">2. pop_back() khi a[dq.back()] &lt;= a[i]</text>
+  <text x="460" y="208" fill="#6ee7b7" font-family="Consolas, monospace" font-size="13">3. push_back(i) -&gt; Max tại a[dq.front()]</text>
+  <text x="460" y="244" fill="#fff" font-family="Consolas, monospace" font-size="14" font-weight="700">Max cửa sổ k=3: [5, 25, 25, 25]</text>
+
+</svg>

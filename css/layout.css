@@ -117,8 +117,8 @@ input {
   align-items: center;
   gap: 12px;
   min-height: var(--chips-height);
-  max-width: var(--content-max-width);
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
   padding: 10px 24px;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -127,12 +127,12 @@ input {
 /* Content Feed Container */
 .content-container {
   width: 100%;
-  max-width: var(--content-max-width);
-  margin: 0 auto;
+  max-width: 100%;
   padding: 24px 24px 72px;
 }
 
 .feed {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 28px;
