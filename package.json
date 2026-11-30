@@ -1,0 +1,10 @@
+{
+  "name": "cpp-cp-reference",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ứng dụng web tĩnh tra cứu toàn diện kiến thức C++ thi đấu (Lý thuyết số, Syntax & STL, Hàm hay dùng, Tối ưu tránh TLE)",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000"
+  }
+}

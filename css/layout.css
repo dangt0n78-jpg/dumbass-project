@@ -1,0 +1,221 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: var(--font-size-base);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  letter-spacing: var(--letter-spacing-base);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-height);
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: auto minmax(200px, 600px) auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-center {
+  width: 100%;
+  justify-self: center;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Main App Shell */
+.app-shell {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - var(--header-height));
+}
+
+/* Collapsible Left Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  position: sticky;
+  top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  background-color: var(--bg-primary);
+  border-right: 1px solid var(--border-color);
+  padding: 16px 12px 32px;
+  transition: width var(--transition-normal), padding var(--transition-normal), border-color var(--transition-normal), opacity var(--transition-normal);
+}
+
+.sidebar.collapsed {
+  width: 0;
+  padding-left: 0;
+  padding-right: 0;
+  border-right-color: transparent;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* Main Area */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sticky Category Chips Bar */
+.chips-bar-wrapper {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 90;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.chips-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--chips-height);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 10px 24px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+/* Content Feed Container */
+.content-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 24px 24px 72px;
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Custom Scrollbar */
+.sidebar::-webkit-scrollbar,
+.chips-bar::-webkit-scrollbar,
+.code-pre::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.chips-bar::-webkit-scrollbar-thumb,
+.code-pre::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.sidebar::-webkit-scrollbar-track,
+.chips-bar::-webkit-scrollbar-track,
+.code-pre::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Responsive Drawer for Tablet & Mobile */
+@media (max-width: 1024px) {
+  .topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    z-index: 98;
+    width: var(--sidebar-width);
+    height: calc(100vh - var(--header-height));
+    box-shadow: var(--shadow-sm);
+    transform: translateX(0);
+    transition: transform var(--transition-normal);
+  }
+
+  .sidebar.collapsed {
+    width: var(--sidebar-width);
+    padding: 16px 12px 32px;
+    border-right: 1px solid var(--border-color);
+    opacity: 1;
+    pointer-events: none;
+    transform: translateX(-100%);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: var(--header-height) 0 0 0;
+    z-index: 95;
+    background-color: rgba(0, 0, 0, 0.55);
+  }
+
+  .sidebar-overlay[hidden] {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    grid-template-columns: auto 1fr auto;
+    padding: 0 12px;
+  }
+
+  .brand-title,
+  .theme-label,
+  .search-shortcut {
+    display: none;
+  }
+
+  .chips-bar {
+    padding: 10px 16px;
+  }
+
+  .content-container {
+    padding: 18px 14px 56px;
+  }
+}
