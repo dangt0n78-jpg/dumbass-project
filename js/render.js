@@ -92,36 +92,56 @@ export function renderChips(container, categories, topics, activeCategory) {
 }
 
 export function renderSidebar(container, categories, topics, activeTopicId) {
-  const grouped = new Map(categories.map((cat) => [cat.id, []]));
+  const topicsByCategory = new Map(categories.map((cat) => [cat.id, []]));
   for (const topic of topics) {
-    if (grouped.has(topic.category)) {
-      grouped.get(topic.category).push(topic);
+    if (topicsByCategory.has(topic.category)) {
+      topicsByCategory.get(topic.category).push(topic);
     }
   }
 
-  container.innerHTML = categories
-    .map((cat) => {
-      const catTopics = grouped.get(cat.id) || [];
-      const linksHtml = catTopics
-        .map((topic) => {
-          const isActive = topic.id === activeTopicId;
+  const sections = new Map();
+  for (const cat of categories) {
+    const groupName = cat.group || 'Danh mục';
+    if (!sections.has(groupName)) {
+      sections.set(groupName, []);
+    }
+    sections.get(groupName).push(cat);
+  }
+
+  container.innerHTML = Array.from(sections.entries())
+    .map(([groupName, groupCategories]) => {
+      const groupsHtml = groupCategories
+        .map((cat) => {
+          const catTopics = topicsByCategory.get(cat.id) || [];
+          const linksHtml = catTopics
+            .map((topic) => {
+              const isActive = topic.id === activeTopicId;
+              return `
+                <li>
+                  <a
+                    href="#topic-${escapeHtml(topic.id)}"
+                    class="sidebar-link${isActive ? ' active' : ''}"
+                    data-topic-id="${escapeHtml(topic.id)}"
+                  >${escapeHtml(topic.title)}</a>
+                </li>
+              `;
+            })
+            .join('');
+
           return `
-            <li>
-              <a
-                href="#topic-${escapeHtml(topic.id)}"
-                class="sidebar-link${isActive ? ' active' : ''}"
-                data-topic-id="${escapeHtml(topic.id)}"
-              >${escapeHtml(topic.title)}</a>
-            </li>
+            <section class="sidebar-group">
+              <h3 class="sidebar-group-title">${escapeHtml(cat.label)}</h3>
+              <ul class="sidebar-list">${linksHtml}</ul>
+            </section>
           `;
         })
         .join('');
 
       return `
-        <section class="sidebar-group">
-          <h3 class="sidebar-group-title">${escapeHtml(cat.label)}</h3>
-          <ul class="sidebar-list">${linksHtml}</ul>
-        </section>
+        <div class="sidebar-section">
+          <div class="sidebar-section-title">${escapeHtml(groupName)}</div>
+          ${groupsHtml}
+        </div>
       `;
     })
     .join('');

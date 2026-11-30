@@ -74,6 +74,7 @@ input {
   top: var(--header-height);
   height: calc(100vh - var(--header-height));
   overflow-y: auto;
+  overscroll-behavior: contain;
   background-color: var(--bg-primary);
   border-right: 1px solid var(--border-color);
   padding: 16px 12px 32px;
